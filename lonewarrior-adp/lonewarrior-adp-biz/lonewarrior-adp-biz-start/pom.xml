@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.nantian.galaxy</groupId>
+        <artifactId>lonewarrior-adp-biz</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>lonewarrior-adp-biz-start</artifactId>
+
+    <properties>
+        <env.profile>local</env.profile>
+    </properties>
+
+    <dependencies>
+        <!-- 显式同时引入 adapter、infrastructure 与独立的 web-server-tomcat 容器模块 -->
+        <dependency>
+            <groupId>com.nantian.galaxy</groupId>
+            <artifactId>lonewarrior-adp-biz-adapter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.nantian.galaxy</groupId>
+            <artifactId>lonewarrior-adp-biz-infrastructure</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.nantian.galaxy</groupId>
+            <artifactId>lonewarrior-adp-web-server-tomcat</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <profiles>
+        <profile>
+            <id>local</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <env.profile>local</env.profile>
+            </properties>
+        </profile>
+        <profile>
+            <id>dev</id>
+            <properties>
+                <env.profile>dev</env.profile>
+            </properties>
+        </profile>
+        <profile>
+            <id>test</id>
+            <properties>
+                <env.profile>test</env.profile>
+            </properties>
+        </profile>
+        <profile>
+            <id>demo</id>
+            <properties>
+                <env.profile>demo</env.profile>
+            </properties>
+        </profile>
+        <profile>
+            <id>release</id>
+            <properties>
+                <env.profile>release</env.profile>
+            </properties>
+        </profile>
+    </profiles>
+
+    <build>
+        <resources>
+            <!-- 将选中环境 filters/<profile>/ 下的 application.yml 复制到 classpath 根目录 -->
+            <resource>
+                <directory>src/main/resources/filters/${env.profile}</directory>
+                <filtering>true</filtering>
+            </resource>
+            <!-- 复制 db/schema.sql 等通用资源 -->
+            <resource>
+                <directory>src/main/resources</directory>
+                <excludes>
+                    <exclude>filters/**</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

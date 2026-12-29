@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: lonewarrior-adp
+  main:
+    web-application-type: servlet
+  datasource:
+    url: ${ADP_DB_URL:jdbc:h2:file:./.lw_adp_data/adp_db;MODE=MySQL;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE}
+    driver-class-name: ${ADP_DB_DRIVER:org.h2.Driver}
+    username: ${ADP_DB_USER:sa}
+    password: ${ADP_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+
+server:
+  port: ${ADP_PORT:8080}
+
+lonewarrior:
+  engine:
+    # 默认指向 Nginx 粘性负载均衡网关 (18000) 或本地直连的 Python 微服务实例 (8001)
+    base-url: ${AGENT_ENGINE_BASE_URL:http://127.0.0.1:8001}
+
+logging:
+  file:
+    name: logs/${spring.application.name}.log
+  level:
+    root: INFO
